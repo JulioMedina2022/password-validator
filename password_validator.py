@@ -1,18 +1,9 @@
-import re  # CAMBIO: usamos expresiones regulares porque el ejercicio lo pedía
-
-
-# CAMBIO: funciones simplificadas y pythonic
-# Antes: if/else innecesario
-# Ahora: retornamos directamente la condición
+import re 
 
 def longitud(password):
     return len(password) >= 8
-    # CAMBIO: antes hacías if/else
-    # Esto es más pythonic
-
 
 def tiene_mayuscula(password):
-    # CAMBIO: uso de regex para cumplir el requisito del ejercicio
     return bool(re.search(r"[A-Z]", password))
     # Busca al menos una letra mayúscula
 
@@ -27,7 +18,6 @@ def tiene_simbolo(password):
     # Detecta si hay algún símbolo especial
 
 
-# CAMBIO IMPORTANTE: función central que ejecuta todas las validaciones
 def validar_password(password):
 
     validaciones = {
@@ -41,6 +31,5 @@ def validar_password(password):
 
     for nombre, funcion in validaciones.items():
         resultados[nombre] = funcion(password)
-        # CAMBIO: ejecutamos cada función automáticamente
 
     return resultados
